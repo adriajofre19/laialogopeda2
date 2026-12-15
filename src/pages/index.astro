@@ -1,0 +1,24 @@
+---
+// En producció, Vercel redirigeix "/" a /ca/ o /es/ segons l'idioma del navegador (vercel.json).
+// Aquesta pàgina només és una alternativa per a l'entorn local o si la redirecció no s'aplica.
+---
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laia Logopeda</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://www.laialogopeda.com/ca/" />
+    <link rel="alternate" hreflang="ca" href="https://www.laialogopeda.com/ca/" />
+    <link rel="alternate" hreflang="es" href="https://www.laialogopeda.com/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.laialogopeda.com/ca/" />
+    <script is:inline>
+      location.replace(/^es\b/i.test(navigator.language || '') ? '/es/' : '/ca/');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/ca/" /></noscript>
+  </head>
+  <body style="font-family:system-ui;text-align:center;padding:4rem">
+    <p><a href="/ca/">Català</a> · <a href="/es/">Castellano</a></p>
+  </body>
+</html>

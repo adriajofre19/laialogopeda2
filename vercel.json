@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "has": [{ "type": "header", "key": "accept-language", "value": "(?i)^es.*" }], "destination": "/es/", "permanent": false },
+    { "source": "/", "destination": "/ca/", "permanent": false },
+
+    { "source": "/ca/serveis/deglucio-atipica/", "destination": "/ca/serveis/disfuncions-orofacials/", "permanent": true },
+    { "source": "/es/servicios/deglucion-atipica/", "destination": "/es/servicios/disfunciones-orofaciales/", "permanent": true },
+    { "source": "/ca/serveis/trastorns-del-llenguatge/", "destination": "/ca/serveis/", "permanent": true },
+    { "source": "/es/servicios/trastornos-del-lenguaje/", "destination": "/es/servicios/", "permanent": true },
+    { "source": "/ca/mapa-web/", "destination": "/ca/", "permanent": true },
+    { "source": "/es/mapa-web/", "destination": "/es/", "permanent": true },
+    { "source": "/ca/accessibilitat/", "destination": "/ca/", "permanent": true },
+    { "source": "/es/accesibilidad/", "destination": "/es/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { getT, path } from '../i18n';
+const ca = getT('ca');
+const es = getT('es');
+---
+<Base lang="ca" pageKey="404" title="404 · Laia Logopeda" description={ca.notFound.text}>
+  <section class="page-head" style="min-height:60vh; display:flex; align-items:center">
+    <div class="container">
+      <p class="kicker">404</p>
+      <h1 class="h1">{ca.notFound.title}</h1>
+      <p class="lead" style="margin:16px 0 8px">{ca.notFound.text}</p>
+      <p class="lead" lang="es" style="margin:0 0 32px">{es.notFound.title}. {es.notFound.text}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:16px">
+        <a class="btn" href={path('home', 'ca')}>{ca.nav.home} <Icon name="arrow" size={20} class="arrow" /></a>
+        <a class="btn btn--light" href={path('home', 'es')} lang="es">{es.nav.home}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Title from './Title.astro';
+import { getT, path, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  kicker: string;
+  title: string[];
+  lead?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { lang, kicker, title, lead, crumbs = [] } = Astro.props;
+const t = getT(lang);
+const all = [{ label: t.common.breadcrumbHome, href: path('home', lang) }, ...crumbs];
+---
+<section class="page-head">
+  <svg class="page-head__wave draw draw--now" viewBox="0 0 600 160" fill="none" aria-hidden="true">
+    <path pathLength="1" d="M0 120 C 60 120 70 40 130 40 S 200 140 260 140 S 330 20 390 20 S 460 130 520 130 S 580 80 600 80" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+  </svg>
+  <div class="container" style="position:relative">
+    <nav class="crumbs" aria-label="Breadcrumb" data-reveal>
+      {all.map((c, i) => (
+        <>
+          {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          {i < all.length - 1 && <span aria-hidden="true">/</span>}
+        </>
+      ))}
+    </nav>
+    <p class="kicker" data-reveal>{kicker}</p>
+    <Title parts={title} as="h1" class="h1" />
+    {lead && <p class="lead" data-reveal style="--d:250ms">{lead}</p>}
+  </div>
+</section>

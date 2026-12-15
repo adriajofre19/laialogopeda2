@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+import { getT, path, otherLang, type Lang, type RouteKey } from '../i18n';
+
+interface Props { lang: Lang; pageKey: RouteKey | '404' }
+const { lang, pageKey } = Astro.props;
+const t = getT(lang);
+const other = otherLang(lang);
+const altHref = pageKey === '404' ? path('home', other) : path(pageKey, other);
+const section = (k: string) => (k.startsWith('svc-') ? 'services' : k);
+const links: { key: RouteKey; label: string }[] = [
+  { key: 'about', label: t.nav.about },
+  { key: 'services', label: t.nav.services },
+  { key: 'faq', label: t.nav.faq },
+];
+---
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href={path('home', lang)} aria-label="Laia Logopeda · {t.nav.home}">
+      <Image src={logo} alt="" height={116} widths={[90, 180]} sizes="90px" loading="eager" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.nav.menu} data-open={t.nav.menu} data-close={t.nav.close}>
+      <span class="i-open"><Icon name="menu" /></span>
+      <span class="i-close" hidden><Icon name="close" /></span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      {links.map((l) => (
+        <a href={path(l.key, lang)} aria-current={section(pageKey) === l.key ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <span class="lang">
+        <a href={path(pageKey === '404' ? 'home' : pageKey, lang)} aria-current="true" lang={lang} hreflang={lang}>{lang.toUpperCase()}</a>
+        <span aria-hidden="true">/</span>
+        <a href={altHref} lang={other} hreflang={other} aria-label={t.nav.switchTo}>{other.toUpperCase()}</a>
+      </span>
+      <a class="btn" href={path('contact', lang)} aria-current={pageKey === 'contact' ? 'page' : undefined}>{t.nav.cta}</a>
+    </nav>
+  </div>
+</header>

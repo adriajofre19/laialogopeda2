@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site';
+import { getT, path, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = getT(lang).form;
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const thanks = new URL(`${path('contact', lang)}?enviat=1`, site.url).href;
+---
+<form class="form" action="https://api.web3forms.com/submit" method="POST" data-contact data-sending={f.sending} data-ok={f.ok} data-error={f.error} data-email={site.email}>
+  <h2>{f.title}</h2>
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value={f.subject} />
+  <input type="hidden" name="from_name" value="laialogopeda.com" />
+  <input type="hidden" name="redirect" value={thanks} />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+  <div class="form__row">
+    <label class="field">{f.name}<input type="text" name="nom" autocomplete="name" required /></label>
+    <label class="field">{f.phone}<input type="tel" name="telefon" autocomplete="tel" /></label>
+  </div>
+  <label class="field">{f.email}<input type="email" name="email" autocomplete="email" required /></label>
+  <div class="form__row">
+    <label class="field">{f.who}
+      <select name="per_a_qui">{f.whoOptions.map((o) => <option>{o}</option>)}</select>
+    </label>
+    <label class="field">{f.reason}
+      <select name="motiu">{f.reasons.map((o) => <option>{o}</option>)}</select>
+    </label>
+  </div>
+  <label class="field">{f.message}<textarea name="missatge" rows="5" required></textarea></label>
+  <label class="check"><input type="checkbox" name="privacitat" value="acceptada" required /><span>{f.privacyA} <a href={path('privacy', lang)}>{f.privacyLink}</a>.</span></label>
+  <p class="form__status" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit" style="align-self:flex-start">{f.send} <Icon name="arrow" size={20} class="arrow" /></button>
+</form>
+
+<script>
+  function setup() {
+    const form = document.querySelector<HTMLFormElement>('form[data-contact]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const status = form.querySelector<HTMLElement>('.form__status')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    if (new URLSearchParams(location.search).has('enviat')) {
+      status.textContent = form.dataset.ok!;
+      status.className = 'form__status is-ok';
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = form.dataset.sending!;
+      status.className = 'form__status';
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        delete (data as Record<string, unknown>).redirect;
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+        form.reset();
+        status.textContent = form.dataset.ok!;
+        status.className = 'form__status is-ok';
+      } catch {
+        status.innerHTML = `${form.dataset.error} <a href="mailto:${form.dataset.email}">${form.dataset.email}</a>.`;
+        status.className = 'form__status is-error';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = label;
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

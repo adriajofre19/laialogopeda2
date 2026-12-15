@@ -1,0 +1,25 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { getT, path, type Lang, type RouteKey } from '../i18n';
+interface Props { lang: Lang; exclude?: string }
+const { lang, exclude } = Astro.props;
+const t = getT(lang);
+const pos: Record<string, string> = { pissarra: '45% 50%', llengua: '50% 30%', veu: '55% 35%', globus: '80% 40%' };
+const list = t.services.filter((s) => s.key !== exclude);
+---
+<div class="cards">
+  {list.map((s, i) => (
+    <a class="card" href={path(s.key as RouteKey, lang)} data-reveal style={`--d:${i * 110}ms`}>
+      <div class="card__img">
+        <Photo img={s.img} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 25vw" position={pos[s.img]} tname={`svc-${s.img}`} />
+      </div>
+      <div class="card__body">
+        <span class="card__icon"><Icon name={s.icon} size={26} /></span>
+        <h3>{s.title}</h3>
+        <p>{s.short}</p>
+        <span class="card__more">{t.common.readMore} <Icon name="arrow" size={18} /></span>
+      </div>
+    </a>
+  ))}
+</div>

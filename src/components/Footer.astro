@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+import { site } from '../site';
+import { getT, path, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__logo" href={path('home', lang)} aria-label="Laia Logopeda"><Image src={logo} alt="" height={128} widths={[100, 200]} sizes="100px" /></a>
+        <p>{t.footer.tagline}</p>
+      </div>
+      <div>
+        <h2>{t.footer.pages}</h2>
+        <ul>
+          <li><a href={path('home', lang)}>{t.nav.home}</a></li>
+          <li><a href={path('about', lang)}>{t.nav.about}</a></li>
+          <li><a href={path('services', lang)}>{t.nav.services}</a></li>
+          <li><a href={path('faq', lang)}>{t.nav.faq}</a></li>
+          <li><a href={path('contact', lang)}>{t.nav.contact}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t.nav.services}</h2>
+        <ul>
+          {t.services.map((s) => <li><a href={path(s.key as any, lang)}>{s.title}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>{t.footer.contact}</h2>
+        <ul>
+          <li><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.street}<br />{site.postalCode} {site.city}</li>
+        </ul>
+        <div class="socials" style="margin-top:16px">
+          <a href={site.instagram} aria-label={`Instagram ${site.instagramHandle}`} rel="noopener" target="_blank"><Icon name="instagram" size={20} /></a>
+          <a href={site.linkedin} aria-label="LinkedIn" rel="noopener" target="_blank"><Icon name="linkedin" size={20} /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p style="margin:0">© {year} {site.owner} · {t.footer.rights} {site.collegiate}</p>
+      <nav aria-label="Legal">
+        <a href={path('legal', lang)}>{t.footer.legal}</a>
+        <a href={path('privacy', lang)}>{t.footer.privacy}</a>
+        <a href={path('cookies', lang)}>{t.footer.cookies}</a>
+      </nav>
+    </div>
+  </div>
+</footer>

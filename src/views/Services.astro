@@ -1,0 +1,45 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Illustration from '../components/Illustration.astro';
+import Workshops from '../components/Workshops.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getT, path, type Lang, type RouteKey } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getT(lang);
+const sp = t.servicesPage;
+const pos: Record<string, string> = { pissarra: '45% 50%', llengua: '50% 30%', veu: '55% 35%', globus: '80% 40%' };
+---
+<PageHead lang={lang} kicker={sp.kicker} title={sp.title} lead={sp.lead} crumbs={[{ label: t.nav.services }]} />
+
+<section class="section">
+  <div class="container" style="display:flex; flex-direction:column; gap:clamp(72px, 10vw, 120px)">
+    {t.services.map((s, i) => (
+      <article class="split" style={i % 2 ? 'flex-direction:row-reverse' : ''}>
+        <a class="split__media" href={path(s.key as RouteKey, lang)} tabindex="-1" aria-hidden="true">
+          <div class={`photo ${i % 2 ? 'photo--leaf' : 'photo--arch'}`} style="aspect-ratio:4/5; max-width:460px; margin-inline:auto" data-reveal="clip">
+            <Photo img={s.img} alt="" position={pos[s.img]} tname={`svc-${s.img}`} />
+          </div>
+        </a>
+        <div class="split__text">
+          <div style="color:var(--logo)"><Illustration name={s.icon} /></div>
+          <p class="kicker" data-reveal style="margin-top:16px">0{i + 1}</p>
+          <h2 class="h2" style="font-size:clamp(30px,3.4vw,44px)" data-reveal>{s.title}</h2>
+          <p class="lead" data-reveal style="margin:18px 0 22px; --d:120ms">{s.short}</p>
+          {s.items.length > 0 && (
+            <ul class="chips" style="margin-bottom:28px">
+              {s.items.map((it, j) => <li data-reveal="scale" style={`--d:${j * 80}ms`}>{it.t.replace(/^¿|\?$/g, '')}</li>)}
+            </ul>
+          )}
+          <a class="btn" href={path(s.key as RouteKey, lang)} data-reveal>{t.common.readMore} <Icon name="arrow" size={20} class="arrow" /></a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<div class="section--sky"><Workshops lang={lang} /></div>
+
+<CtaBand lang={lang} />

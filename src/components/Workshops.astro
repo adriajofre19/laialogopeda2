@@ -1,0 +1,27 @@
+---
+import Title from './Title.astro';
+import Icon from './Icon.astro';
+import { getT, path, type Lang } from '../i18n';
+interface Props { lang: Lang; showCta?: boolean }
+const { lang, showCta = true } = Astro.props;
+const w = getT(lang).workshops;
+---
+<section class="section" id="tallers">
+  <div class="container">
+    <p class="kicker" data-reveal>{w.kicker}</p>
+    <Title parts={w.title} />
+    <p data-reveal style="margin:16px 0 44px">{w.intro}</p>
+    <div class="tiles">
+      {w.items.map((it, i) => (
+        <article class="tile" data-reveal style={`--d:${i * 120}ms`}>
+          <span class="tile__icon"><Icon name={it.icon} size={48} draw /></span>
+          <h3>{it.t}</h3>
+          <p>{it.d}</p>
+        </article>
+      ))}
+    </div>
+    {showCta && (
+      <p data-reveal style="margin:40px 0 0"><a class="link-line" href={path('contact', lang)}>{w.cta}</a></p>
+    )}
+  </div>
+</section>

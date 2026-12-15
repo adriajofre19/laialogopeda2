@@ -1,0 +1,19 @@
+---
+import PageHead from '../components/PageHead.astro';
+import { legalDocs } from '../i18n/legal';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; doc: 'legal' | 'privacy' | 'cookies' }
+const { lang, doc } = Astro.props;
+const d = legalDocs(lang)[doc];
+---
+<PageHead lang={lang} kicker="laialogopeda.com" title={[d.title]} lead={d.updated} crumbs={[{ label: d.title }]} />
+<section class="section">
+  <div class="container prose">
+    {d.sections.map((s) => (
+      <>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => <p>{p}</p>)}
+      </>
+    ))}
+  </div>
+</section>

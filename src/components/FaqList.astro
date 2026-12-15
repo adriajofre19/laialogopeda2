@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string[] }[]; openFirst?: boolean }
+const { items, openFirst = true } = Astro.props;
+---
+<div class="faq">
+  {items.map((f, i) => (
+    <details open={openFirst && i === 0} data-reveal style={`--d:${i * 80}ms`} name="faq">
+      <summary>{f.q}<span class="faq__plus"><Icon name="plus" size={20} /></span></summary>
+      <div class="faq__a">{f.a.map((p) => <p>{p}</p>)}</div>
+    </details>
+  ))}
+</div>

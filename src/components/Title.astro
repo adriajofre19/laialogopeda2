@@ -1,0 +1,28 @@
+---
+/**
+ * Heading whose words slide up one by one when it scrolls into view.
+ * `parts` alternate light / bold (light, bold, light…), or pass objects with `strong`.
+ */
+interface Props {
+  parts: (string | { t: string; strong?: boolean })[];
+  as?: 'h1' | 'h2' | 'h3';
+  class?: string;
+  delay?: number;
+}
+const { parts, as: Tag = 'h2', class: cls = 'h2', delay = 0 } = Astro.props;
+let i = 0;
+const segs = parts.map((p, idx) => {
+  const t = typeof p === 'string' ? p : p.t;
+  const strong = typeof p === 'string' ? idx % 2 === 1 : !!p.strong;
+  return { strong, words: t.split(' ').filter(Boolean).map((w) => ({ w, i: i++ })) };
+});
+const label = segs.map((s) => s.words.map((x) => x.w).join(' ')).join(' ');
+---
+<Tag class={`words ${cls}`} data-words style={`--d:${delay}ms`} aria-label={label}>
+  {segs.map((s) => {
+    const inner = s.words.map(({ w, i }) => (
+      <><span class="w" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{' '}</>
+    ));
+    return s.strong ? <b>{inner}</b> : inner;
+  })}
+</Tag>

@@ -1,0 +1,72 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getT(lang);
+const a = t.about;
+---
+<PageHead lang={lang} kicker={a.kicker} title={a.title} lead={a.lead} crumbs={[{ label: t.nav.about }]} />
+
+<section class="section">
+  <div class="container split" style="align-items:flex-start">
+    <div class="split__media" style="position:sticky; top:110px">
+      <div class="photo photo--leaf" style="aspect-ratio:3/4" data-reveal="clip">
+        <Photo img="pissarra" alt={t.homeAbout.photoAlt} position="48% 50%" eager />
+      </div>
+      <div style="display:flex; gap:12px; margin-top:12px">
+        <div class="photo" style="flex:1; aspect-ratio:1; border-radius:18px" data-reveal="clip">
+          <Photo img="veu" alt="" position="55% 40%" widths={[300, 600]} sizes="200px" />
+        </div>
+        <div class="photo" style="flex:1; aspect-ratio:1; border-radius:18px" data-reveal="clip">
+          <Photo img="llengua" alt="" position="50% 30%" widths={[300, 600]} sizes="200px" />
+        </div>
+      </div>
+    </div>
+    <div class="split__text">
+      {a.paras.map((p, i) => <p data-reveal style={`font-size:18px; --d:${i * 80}ms`}>{p}</p>)}
+
+      <h2 class="h2" style="font-size:32px; margin:56px 0 8px" data-reveal>{a.eduTitle}</h2>
+      <ul class="timeline">
+        {a.edu.map((e, i) => (
+          <li data-reveal style={`--d:${i * 100}ms`}>
+            <span class="timeline__y">{e.y}</span>
+            <span><span class="timeline__t">{e.t}</span><br /><span class="timeline__p">{e.p}</span></span>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="h2" style="font-size:32px; margin:56px 0 20px" data-reveal>{a.trainingTitle}</h2>
+      <ul class="chips">
+        {a.training.map((x, i) => <li data-reveal="scale" style={`--d:${i * 70}ms`}>{x}</li>)}
+      </ul>
+
+      <h2 class="h2" style="font-size:32px; margin:56px 0 16px" data-reveal>{a.expTitle}</h2>
+      <p data-reveal>{a.expIntro}</p>
+      <ul class="list-clean">
+        {a.exp.map((x, i) => <li data-reveal style={`--d:${i * 80}ms`}>{x}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sky">
+  <div class="container">
+    <p class="kicker" data-reveal>{a.placesTitle}</p>
+    <p class="lead" data-reveal style="margin-bottom:40px; max-width:760px">{a.placesIntro}</p>
+    <div class="places">
+      {a.places.map((p, i) => (
+        <div class="place" data-reveal style={`--d:${i * 110}ms`}>
+          <Icon name="pin" size={28} draw />
+          <h3>{p.t}</h3>
+          <p>{p.p}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />

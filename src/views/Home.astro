@@ -1,0 +1,146 @@
+---
+import Photo from '../components/Photo.astro';
+import Title from '../components/Title.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Workshops from '../components/Workshops.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getT, path, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getT(lang);
+const trustIcons = ['sound', 'heart', 'flask'];
+const galleryPos: Record<string, string> = { globus: '82% 40%', llengua: '50% 30%', veu: '58% 35%', pissarra: '70% 50%' };
+const marquee = [...t.marquee, ...t.marquee];
+---
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="kicker" data-reveal>{t.hero.kicker}</p>
+      <Title parts={t.hero.title} as="h1" class="h1" delay={150} />
+      <p class="lead hero__subtitle" data-reveal style="--d:450ms">{t.hero.subtitle}</p>
+      <div class="hero__actions" data-reveal style="--d:600ms">
+        <a class="btn" href={path('contact', lang)}>{t.common.bookFirst} <Icon name="arrow" size={20} class="arrow" /></a>
+        <a class="link-line" href={path('services', lang)}>{t.common.seeServices}</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <div class="hero__bg" data-parallax="0.04"></div>
+      <div class="hero__photo">
+        <Photo img="hamaca" alt={t.hero.photoAlt} eager widths={[480, 760, 1100]} sizes="(max-width: 900px) 92vw, 560px" position="32% 50%" />
+      </div>
+      <div class="badge">
+        <span class="badge__n">45’</span>
+        <span class="badge__t"><strong>{t.hero.badgeTop}</strong><br />{t.hero.badgeBottom}</span>
+      </div>
+      <svg class="hero__squiggle draw draw--now" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+        <path pathLength="1" d="M8 90 C 30 20, 60 20, 70 60 S 110 110, 130 50 S 175 10, 192 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label={lang === 'ca' ? 'Garanties' : 'Garantías'}>
+  <div class="container trust__grid">
+    {t.trust.map((x, i) => (
+      <div class="trust__item" data-reveal style={`--d:${i * 120}ms`}>
+        <span class="trust__icon"><Icon name={trustIcons[i]} size={24} draw /></span>{x}
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {marquee.map((w) => <span class="marquee__item">{w}<span class="marquee__dot"></span></span>)}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container split">
+    <div class="split__media" data-reveal="clip">
+      <div class="photo photo--leaf" style="aspect-ratio:4/5">
+        <Photo img="pissarra" alt={t.homeAbout.photoAlt} position="45% 50%" class="parallax" />
+      </div>
+    </div>
+    <div class="split__text">
+      <p class="kicker" data-reveal>{t.homeAbout.kicker}</p>
+      <Title parts={t.homeAbout.title} />
+      <p data-reveal style="margin:24px 0 36px; --d:200ms">{t.homeAbout.text}</p>
+      <div class="stats" style="margin-bottom:40px">
+        {t.stats.map((s, i) => (
+          <div data-reveal style={`--d:${i * 100}ms`}>
+            <div class="stat__n"><span data-count={s.n}>{s.n}</span><span>{s.suffix}</span></div>
+            <p class="stat__l">{s.label}</p>
+          </div>
+        ))}
+      </div>
+      <a class="btn" href={path('about', lang)} data-reveal>{t.homeAbout.cta} <Icon name="arrow" size={20} class="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:48px">
+      <div>
+        <p class="kicker" data-reveal>{t.homeServices.kicker}</p>
+        <Title parts={t.homeServices.title} />
+      </div>
+      <a class="link-line" href={path('services', lang)} data-reveal>{t.common.allServices}</a>
+    </div>
+    <ServiceCards lang={lang} />
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="kicker" data-reveal>{t.steps.kicker}</p>
+    <Title parts={t.steps.title} />
+    <div class="steps" style="margin-top:56px">
+      {t.steps.items.map((s, i) => (
+        <div class="step" data-reveal style={`--d:${i * 150}ms`}>
+          <span class="step__n">{i + 1}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--sky">
+  <div class="container">
+    <p class="kicker" data-reveal>{t.gallery.kicker}</p>
+    <Title parts={t.gallery.title} />
+    <div class="gallery" style="margin-top:48px">
+      {t.gallery.items.map((g, i) => (
+        <figure data-reveal="clip" style={`--d:${i * 120}ms`}>
+          <Photo img={g.img} alt={g.alt} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 55vw" position={galleryPos[g.img]} />
+          <figcaption>{g.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<Workshops lang={lang} />
+
+<section class="section" style="border-top:1px solid var(--line)">
+  <div class="container split" style="align-items:flex-start">
+    <div style="flex:1 1 300px; min-width:0">
+      <p class="kicker" data-reveal>{t.homeFaq.kicker}</p>
+      <Title parts={t.homeFaq.title} />
+      <div class="photo photo--arch" style="aspect-ratio:1; max-width:380px; margin-top:32px" data-reveal="clip">
+        <Photo img="globus" alt="" position="72% 45%" widths={[400, 760]} sizes="380px" />
+      </div>
+    </div>
+    <div style="flex:1.6 1 520px; min-width:0">
+      <FaqList items={t.faqs.slice(0, 3)} />
+      <p data-reveal style="margin:32px 0 0"><a class="link-line" href={path('faq', lang)}>{t.common.seeAll}</a></p>
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />

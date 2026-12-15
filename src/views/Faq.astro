@@ -1,0 +1,26 @@
+---
+import PageHead from '../components/PageHead.astro';
+import FaqList from '../components/FaqList.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getT(lang);
+---
+<PageHead lang={lang} kicker={t.faqPage.kicker} title={t.faqPage.title} lead={t.faqPage.lead} crumbs={[{ label: t.nav.faq }]} />
+
+<section class="section">
+  <div class="container split" style="align-items:flex-start">
+    <div style="flex:1.7 1 560px; min-width:0">
+      <FaqList items={t.faqs} />
+    </div>
+    <div style="flex:1 1 280px; min-width:0; position:sticky; top:110px">
+      <div class="photo photo--arch" style="aspect-ratio:3/4" data-reveal="clip">
+        <Photo img="llengua" alt="" position="50% 30%" widths={[400, 760]} sizes="(max-width: 900px) 100vw, 400px" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<CtaBand lang={lang} />

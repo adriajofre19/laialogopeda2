@@ -1,0 +1,15 @@
+---
+/** Continuous-line drawings in the spirit of the logo. They draw themselves when scrolled into view. */
+interface Props { name: string; class?: string; width?: number }
+const { name, class: cls = '', width = 120 } = Astro.props;
+const shapes: Record<string, string> = {
+  book: 'M6 20 Q 33 6 60 22 Q 87 6 114 20 V 70 Q 87 56 60 72 Q 33 56 6 70 Z M60 22 V72 M18 34 Q 32 30 46 36 M18 46 Q 32 42 46 48 M74 36 Q 88 30 102 34',
+  speech: 'M10 14 h80 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-50 l-16 14 v-14 h-14 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z M34 37 Q 50 26 66 37 Q 50 50 34 37 M106 28 q8 9 0 18 M114 22 q14 15 0 30',
+  wave: 'M4 40 C 14 40 14 20 24 20 S 34 60 44 60 S 54 10 64 10 S 74 70 84 70 S 94 30 104 30 S 112 40 116 40',
+  face: 'M44 6 C 22 8 16 30 20 44 C 22 52 15 56 17 62 C 19 70 31 72 39 72 M31 50 Q 39 54 45 50 M60 30 q 10 6 0 12 M68 24 q 18 12 0 24 M78 18 q 26 18 0 36',
+};
+const d = shapes[name] ?? shapes.wave;
+---
+<svg class={`draw ${cls}`} width={width} height={width * 0.66} viewBox="0 0 120 80" fill="none" aria-hidden="true">
+  <path d={d} pathLength="1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

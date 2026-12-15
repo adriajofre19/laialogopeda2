@@ -1,0 +1,24 @@
+---
+import Title from './Title.astro';
+import Icon from './Icon.astro';
+import { site } from '../site';
+import { getT, path, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getT(lang);
+---
+<section class="section section--ink cta-band">
+  <svg class="cta-band__wave draw" viewBox="0 0 520 200" fill="none" aria-hidden="true">
+    <path pathLength="1" d="M0 100 C 40 100 50 30 100 30 S 160 170 210 170 S 270 10 320 10 S 380 150 430 150 S 490 100 520 100" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+  </svg>
+  <div class="container cta-band__inner" style="position:relative">
+    <div style="max-width:640px">
+      <Title parts={t.ctaBand.title} />
+      <p data-reveal style="margin:20px 0 0; font-size:18px; --d:200ms">{t.ctaBand.text}</p>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; --d:300ms" data-reveal>
+      <a class="btn btn--light" href={path('contact', lang)}>{t.common.bookFirst} <Icon name="arrow" size={20} class="arrow" /></a>
+      <a class="link-line" href={`tel:${site.phone}`} style="color:#fff">{site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
