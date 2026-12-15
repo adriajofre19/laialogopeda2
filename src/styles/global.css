@@ -103,11 +103,11 @@ p { margin: 0 0 1em; }
 .header.is-scrolled .header__logo img { height: 46px; }
 .nav { display: flex; align-items: center; gap: 28px; font-weight: 600; font-size: 15px; }
 .nav a { color: var(--text); text-decoration: none; position: relative; padding: 6px 0; }
-.nav a:not(.btn)::after {
+.nav a:not(.btn):not(.nav__icon)::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--logo);
   transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease);
 }
-.nav a:not(.btn):hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+.nav a:not(.btn):not(.nav__icon):hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
 .nav a[aria-current='page'] { color: var(--ink); }
 .nav .btn { padding: 12px 22px; min-height: 46px; color: #fff; background: var(--ink); }
 .nav .btn::after { background: var(--blue); }
@@ -403,3 +403,15 @@ a:hover .photo img, .photo:hover img { transform: scale(1.05); }
 .section--ink .form h2 { color: var(--ink); }
 .form > .field { flex: none; }
 .nav .btn[aria-current='page'] { color: #fff; background: var(--blue); }
+
+/* ---------- Social icons in the navbar ---------- */
+.nav__social { display: flex; gap: 4px; margin-left: -12px; }
+.nav .nav__icon {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: var(--ink);
+  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+.nav .nav__icon:hover { background: var(--sky); color: var(--blue); transform: translateY(-2px); }
+@media (max-width: 900px) {
+  .nav__social { margin-left: 0; gap: 12px; }
+  .nav .nav__icon { width: 52px; height: 52px; border: 1.5px solid var(--line); background: #fff; }
+}
