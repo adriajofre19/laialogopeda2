@@ -202,10 +202,13 @@ export const es: Content = {
     {
       key: 'svc-parla',
       icon: 'speech',
-      img: 'llengua',
-      imgAlt: 'Laia mostrando la posición de la lengua con la boca abierta',
-      card: '',
-      gallery: [] as { img: string; alt: string }[],
+      img: 'parla',
+      imgAlt: 'Laia mostrando cómo se coloca la boca para el sonido /s/, con una letra S en la mano',
+      card: 'daus',
+      gallery: [
+        { img: 'targetes', alt: 'Laia jugando con tarjetas de imágenes sobre un cojín' },
+        { img: 'daus', alt: 'Laia con dados de imágenes para inventar historias, delante del cartel de Laia Logopeda' },
+      ],
       title: 'Alteraciones en el habla',
       short: 'Dislalia, retraso del habla y disfemia (tartamudez).',
       intro: ['Entendemos el habla como la expresión oral del lenguaje. Cuando hay alguna alteración en este ámbito, hablamos de:'],

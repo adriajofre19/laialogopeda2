@@ -200,10 +200,13 @@ export const ca = {
     {
       key: 'svc-parla',
       icon: 'speech',
-      img: 'llengua',
-      imgAlt: 'La Laia mostrant la posició de la llengua amb la boca oberta',
-      card: '',
-      gallery: [] as { img: string; alt: string }[],
+      img: 'parla',
+      imgAlt: 'La Laia mostrant com es col·loca la boca per fer el so /s/, amb una lletra S a la mà',
+      card: 'daus',
+      gallery: [
+        { img: 'targetes', alt: 'La Laia jugant amb targetes d’imatges sobre un coixí' },
+        { img: 'daus', alt: 'La Laia amb daus d’imatges per inventar històries, davant del cartell de Laia Logopeda' },
+      ],
       title: 'Alteracions en la parla',
       short: 'Dislàlia, retard de la parla i disfèmia (tartamudeig).',
       intro: ['Entenem la parla com l’expressió oral del llenguatge. Quan hi ha alguna alteració en aquest àmbit, parlem de:'],
