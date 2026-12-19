@@ -64,7 +64,7 @@ export const es: Content = {
     cookies: { title: 'Política de cookies · Laia Logopeda', description: 'Información sobre las cookies de esta web.' },
   },
   hero: {
-    kicker: 'Logopeda colegiada n.º 4962 · Girona',
+    kicker: 'Logopeda colegiada n.º 4962',
     title: [
       { t: 'Logopedia hecha a medida:' },
       { t: 'trato humano', strong: true },
@@ -73,9 +73,7 @@ export const es: Content = {
     ],
     subtitle:
       'Logopedia personalizada, rigurosa y cercana, sustentada en la formación continua y la evidencia científica.',
-    badgeTop: 'Sesiones individuales',
-    badgeBottom: 'y personalizadas',
-    photoAlt: 'Laia sonriendo, sentada en un columpio de colores en la sala de logopedia',
+    photoAlt: 'Laia Carbonell, logopeda, sonriendo con los brazos cruzados',
   },
   trust: [
     'Especialista en Voz y Motricidad Orofacial',
