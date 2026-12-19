@@ -5,7 +5,7 @@ import { getT, path, type Lang, type RouteKey } from '../i18n';
 interface Props { lang: Lang; exclude?: string }
 const { lang, exclude } = Astro.props;
 const t = getT(lang);
-const pos: Record<string, string> = { pissarra: '45% 50%', llengua: '50% 30%', veu: '55% 35%', globus: '80% 40%', lletres: '50% 50%', daus: '50% 45%' };
+const pos: Record<string, string> = { pissarra: '45% 50%', llengua: '50% 30%', veu: '55% 35%', globus: '80% 40%', lletres: '50% 50%', daus: '50% 45%', laringe: '50% 40%' };
 const list = t.services.filter((s) => s.key !== exclude);
 ---
 <div class="cards">

@@ -226,10 +226,13 @@ export const es: Content = {
     {
       key: 'svc-veu',
       icon: 'wave',
-      img: 'veu',
-      imgAlt: 'Laia haciendo un ejercicio de voz soplando por un tubo dentro de un vaso de agua',
-      card: '',
-      gallery: [] as { img: string; alt: string }[],
+      img: 'ampolla',
+      imgAlt: 'Laia haciendo un ejercicio de voz soplando por un tubo dentro de una botella de agua',
+      card: 'laringe',
+      gallery: [
+        { img: 'laringe', alt: 'Palpación de la laringe para notar la vibración de la voz' },
+        { img: 'laringe2', alt: 'Localización de la laringe con el dedo durante un ejercicio de voz' },
+      ],
       title: 'Alteraciones en la voz',
       short: 'Nódulos, pólipos, fatiga vocal… para tener una voz cómoda y saludable.',
       intro: [

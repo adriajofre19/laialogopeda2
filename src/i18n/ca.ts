@@ -224,10 +224,13 @@ export const ca = {
     {
       key: 'svc-veu',
       icon: 'wave',
-      img: 'veu',
-      imgAlt: 'La Laia fent un exercici de veu bufant per un tub dins un got d’aigua',
-      card: '',
-      gallery: [] as { img: string; alt: string }[],
+      img: 'ampolla',
+      imgAlt: 'La Laia fent un exercici de veu bufant per un tub dins una ampolla d’aigua',
+      card: 'laringe',
+      gallery: [
+        { img: 'laringe', alt: 'Palpació de la laringe per notar la vibració de la veu' },
+        { img: 'laringe2', alt: 'Localització de la laringe amb el dit durant un exercici de veu' },
+      ],
       title: 'Alteracions en la veu',
       short: 'Nòduls, pòlips, fatiga vocal… per tenir una veu còmoda i saludable.',
       intro: [
