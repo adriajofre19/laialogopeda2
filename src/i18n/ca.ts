@@ -90,7 +90,7 @@ export const ca = {
     title: ['Em dic', 'Laia Carbonell Renart'],
     text: 'Soc logopeda col·legiada i em vaig graduar a la Universitat Autònoma de Barcelona amb el premi extraordinari de la titulació. M’he especialitzat en veu i en motricitat orofacial, els àmbits que més m’apassionen, i em mantinc en constant formació.',
     cta: 'Coneix-me',
-    photoAlt: 'La Laia escrivint lletres en una pissarra de colors',
+    photoAlt: 'La Laia somrient en un gronxador de colors a la seva sala de l’Espai CINER',
   },
   homeServices: {
     kicker: 'Serveis',

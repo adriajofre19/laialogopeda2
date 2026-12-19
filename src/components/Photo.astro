@@ -14,6 +14,11 @@ import pissarra1x1 from '../assets/crops/pissarra-1x1.jpg';
 import llengua1x1 from '../assets/crops/llengua-1x1.jpg';
 import veu1x1 from '../assets/crops/veu-1x1.jpg';
 import globus1x1 from '../assets/crops/globus-1x1.jpg';
+import rosa4x5 from '../assets/crops/rosa-4x5.jpg';
+import rosa1x1 from '../assets/crops/rosa-1x1.jpg';
+import hamaca4x5 from '../assets/crops/hamaca-4x5.jpg';
+import hamaca1x1 from '../assets/crops/hamaca-1x1.jpg';
+import blanc1x1 from '../assets/crops/blanc-1x1.jpg';
 
 /**
  * The photos are landscape (3:2). Where a box shows them portrait (4:5) or square, we use a copy
@@ -23,6 +28,7 @@ const images = {
   hamaca, pissarra, veu, globus, llengua, retratPortada,
   'pissarra-4x5': pissarra4x5, 'llengua-4x5': llengua4x5, 'veu-4x5': veu4x5, 'globus-4x5': globus4x5,
   'pissarra-1x1': pissarra1x1, 'llengua-1x1': llengua1x1, 'veu-1x1': veu1x1, 'globus-1x1': globus1x1,
+  'rosa-4x5': rosa4x5, 'rosa-1x1': rosa1x1, 'hamaca-4x5': hamaca4x5, 'hamaca-1x1': hamaca1x1, 'blanc-1x1': blanc1x1,
 } as const;
 type Key = keyof typeof images;
 

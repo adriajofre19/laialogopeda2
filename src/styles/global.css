@@ -448,3 +448,6 @@ a:hover .photo img, .photo:hover img { transform: scale(1.05); }
 @media (min-width: 900px) {
   .sticky-media { position: sticky; top: 110px; }
 }
+@media (max-width: 760px) {
+  .gallery figcaption { transform: none; left: 16px; right: auto; bottom: 22px; max-width: calc(100% - 32px); padding: 6px 12px; }
+}
