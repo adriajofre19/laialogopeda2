@@ -11,7 +11,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getT(lang);
 const trustIcons = ['sound', 'heart', 'flask'];
-const galleryPos: Record<string, string> = { globus: '82% 40%', llengua: '50% 30%', veu: '58% 35%', pissarra: '70% 50%' };
+const galleryCrop = ['4x5', undefined, undefined, '1x1'] as const;
+const galleryPos: Record<string, string> = { llengua: '50% 30%', veu: '58% 40%' };
 const marquee = [...t.marquee, ...t.marquee];
 ---
 <section class="hero">
@@ -57,7 +58,7 @@ const marquee = [...t.marquee, ...t.marquee];
   <div class="container split">
     <div class="split__media" data-reveal="clip">
       <div class="photo photo--leaf" style="aspect-ratio:4/5">
-        <Photo img="pissarra" alt={t.homeAbout.photoAlt} position="45% 50%" class="parallax" />
+        <Photo img="pissarra" crop="4x5" alt={t.homeAbout.photoAlt} sizes="(max-width: 800px) 92vw, 470px" />
       </div>
     </div>
     <div class="split__text">
@@ -113,7 +114,7 @@ const marquee = [...t.marquee, ...t.marquee];
     <div class="gallery" style="margin-top:48px">
       {t.gallery.items.map((g, i) => (
         <figure data-reveal="clip" style={`--d:${i * 120}ms`}>
-          <Photo img={g.img} alt={g.alt} widths={[500, 900]} sizes="(max-width: 760px) 100vw, 55vw" position={galleryPos[g.img]} />
+          <Photo img={g.img} crop={galleryCrop[i]} alt={g.alt} sizes={galleryCrop[i] ? "(max-width: 760px) 50vw, 480px" : "(max-width: 760px) 100vw, 680px"} position={galleryPos[g.img]} />
           <figcaption>{g.cap}</figcaption>
         </figure>
       ))}
@@ -129,7 +130,7 @@ const marquee = [...t.marquee, ...t.marquee];
       <p class="kicker" data-reveal>{t.homeFaq.kicker}</p>
       <Title parts={t.homeFaq.title} />
       <div class="photo photo--arch" style="aspect-ratio:1; max-width:380px; margin-top:32px" data-reveal="clip">
-        <Photo img="globus" alt="" position="72% 45%" widths={[400, 760]} sizes="380px" />
+        <Photo img="globus" crop="1x1" alt="" sizes="(max-width: 800px) 92vw, 380px" />
       </div>
     </div>
     <div style="flex:1.6 1 520px; min-width:0">

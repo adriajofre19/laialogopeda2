@@ -12,7 +12,7 @@ const list = t.services.filter((s) => s.key !== exclude);
   {list.map((s, i) => (
     <a class="card" href={path(s.key as RouteKey, lang)} data-reveal style={`--d:${i * 110}ms`}>
       <div class="card__img">
-        <Photo img={s.img} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 25vw" position={pos[s.img]} tname={`svc-${s.img}`} />
+        <Photo img={s.img} alt="" widths={[400, 700, 1000]} sizes="(max-width: 700px) 92vw, 300px" position={pos[s.img]} />
       </div>
       <div class="card__body">
         <span class="card__icon"><Icon name={s.icon} size={26} /></span>

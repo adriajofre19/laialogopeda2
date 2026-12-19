@@ -145,10 +145,14 @@ export const ca = {
       'Patologies del neurodesenvolupament',
     ],
     placesTitle: 'On em trobaràs',
-    placesIntro:
-      'Compto amb una sala de logopèdia a l’espai de coworking CINER, de Sant Julià de Ramis. A més, ofereixo el servei de logopèdia al centre privat de logopèdia de l’Emma Pont, a Figueres, a l’escola Montessori de Figueres i a l’escola Doctor Masmitjà de Girona.',
+    placesHeading: ['La meva sala, a l’', 'Espai CINER'],
+    placesLead:
+      'Tinc la meva pròpia sala de logopèdia a l’espai de coworking CINER, a Sant Julià de Ramis, molt a prop de Girona. Un espai tranquil per treballar amb infants i adults.',
+    placeName: 'Espai CINER',
+    directions: 'Com arribar-hi',
+    mapAria: 'Obre l’Espai CINER a Google Maps',
+    alsoTitle: 'També col·laboro amb',
     places: [
-      { t: 'Espai CINER', p: 'La meva sala · Sant Julià de Ramis' },
       { t: 'Centre de logopèdia Emma Pont', p: 'Figueres' },
       { t: 'Escola Montessori', p: 'Figueres' },
       { t: 'Escola Doctor Masmitjà', p: 'Girona' },

@@ -6,13 +6,32 @@ import veu from '../assets/laia-veu.jpg';
 import globus from '../assets/laia-globus.jpg';
 import llengua from '../assets/laia-llengua.jpg';
 import retratPortada from '../assets/laia-retrat-portada.jpg';
+import pissarra4x5 from '../assets/crops/pissarra-4x5.jpg';
+import llengua4x5 from '../assets/crops/llengua-4x5.jpg';
+import veu4x5 from '../assets/crops/veu-4x5.jpg';
+import globus4x5 from '../assets/crops/globus-4x5.jpg';
+import pissarra1x1 from '../assets/crops/pissarra-1x1.jpg';
+import llengua1x1 from '../assets/crops/llengua-1x1.jpg';
+import veu1x1 from '../assets/crops/veu-1x1.jpg';
+import globus1x1 from '../assets/crops/globus-1x1.jpg';
 
-const images = { hamaca, pissarra, veu, globus, llengua, retratPortada } as const;
-export type PhotoKey = keyof typeof images;
+/**
+ * The photos are landscape (3:2). Where a box shows them portrait (4:5) or square, we use a copy
+ * already cropped to that shape, so every downloaded pixel is visible and the image stays sharp.
+ */
+const images = {
+  hamaca, pissarra, veu, globus, llengua, retratPortada,
+  'pissarra-4x5': pissarra4x5, 'llengua-4x5': llengua4x5, 'veu-4x5': veu4x5, 'globus-4x5': globus4x5,
+  'pissarra-1x1': pissarra1x1, 'llengua-1x1': llengua1x1, 'veu-1x1': veu1x1, 'globus-1x1': globus1x1,
+} as const;
+type Key = keyof typeof images;
+
+const defaultWidths = { landscape: [480, 800, 1200, 1800], '4x5': [400, 640, 900, 1373], '1x1': [400, 700, 1000, 1400] };
 
 interface Props {
   img: string;
   alt: string;
+  crop?: '4x5' | '1x1';
   widths?: number[];
   sizes?: string;
   position?: string;
@@ -21,13 +40,16 @@ interface Props {
   tname?: string;
   quality?: number;
 }
-const { img, alt, widths = [480, 800, 1200], sizes = '(max-width: 800px) 100vw, 50vw', position = '50% 50%', eager = false, class: cls, tname, quality } = Astro.props;
-const src = images[img as PhotoKey];
+const { img, alt, crop, widths, sizes = '(max-width: 800px) 100vw, 50vw', eager = false, class: cls, tname, quality = 85 } = Astro.props;
+const key = (crop ? `${img}-${crop}` : img) as Key;
+const src = images[key] ?? images[img as Key];
+const position = Astro.props.position ?? (crop ? '50% 50%' : '50% 50%');
+const w = widths ?? defaultWidths[crop ?? 'landscape'];
 ---
 <Picture
   src={src}
   alt={alt}
-  widths={widths}
+  widths={w}
   sizes={sizes}
   formats={import.meta.env.PUBLIC_PREVIEW ? ['webp'] : ['avif', 'webp']}
   fallbackFormat="jpg"

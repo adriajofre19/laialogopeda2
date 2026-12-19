@@ -9,7 +9,6 @@ interface Props { lang: Lang; svcKey: string }
 const { lang, svcKey } = Astro.props;
 const t = getT(lang);
 const s = t.services.find((x) => x.key === svcKey)!;
-const pos: Record<string, string> = { pissarra: '45% 50%', llengua: '50% 30%', veu: '55% 35%', globus: '80% 40%' };
 const words = s.title.split(' ');
 const half = Math.ceil(words.length / 2);
 const titleParts = [words.slice(0, half).join(' '), words.slice(half).join(' ')];
@@ -26,7 +25,7 @@ const titleParts = [words.slice(0, half).join(' '), words.slice(half).join(' ')]
   <div class="container split" style="align-items:flex-start">
     <div class="split__media" style="position:sticky; top:110px">
       <div class="photo photo--arch" style="aspect-ratio:4/5">
-        <Photo img={s.img} alt={s.imgAlt} position={pos[s.img]} eager tname={`svc-${s.img}`} />
+        <Photo img={s.img} crop="4x5" alt={s.imgAlt} eager sizes="(max-width: 800px) 92vw, 470px" tname={`svc-${s.img}`} />
       </div>
     </div>
     <div class="split__text">

@@ -3,7 +3,8 @@ import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getT, type Lang } from '../i18n';
+import { site } from '../site';
+import { getT, path, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getT(lang);
@@ -14,15 +15,15 @@ const a = t.about;
 <section class="section">
   <div class="container split" style="align-items:flex-start">
     <div class="split__media" style="position:sticky; top:110px">
-      <div class="photo photo--leaf" style="aspect-ratio:3/4" data-reveal="clip">
-        <Photo img="pissarra" alt={t.homeAbout.photoAlt} position="48% 50%" eager />
+      <div class="photo photo--leaf" style="aspect-ratio:4/5" data-reveal="clip">
+        <Photo img="pissarra" crop="4x5" alt={t.homeAbout.photoAlt} eager sizes="(max-width: 800px) 92vw, 470px" />
       </div>
       <div style="display:flex; gap:12px; margin-top:12px">
         <div class="photo" style="flex:1; aspect-ratio:1; border-radius:18px" data-reveal="clip">
-          <Photo img="veu" alt="" position="55% 40%" widths={[300, 600]} sizes="200px" />
+          <Photo img="veu" crop="1x1" alt="" widths={[300, 600]} sizes="(max-width: 800px) 45vw, 230px" />
         </div>
         <div class="photo" style="flex:1; aspect-ratio:1; border-radius:18px" data-reveal="clip">
-          <Photo img="llengua" alt="" position="50% 30%" widths={[300, 600]} sizes="200px" />
+          <Photo img="llengua" crop="1x1" alt="" widths={[300, 600]} sizes="(max-width: 800px) 45vw, 230px" />
         </div>
       </div>
     </div>
@@ -55,16 +56,41 @@ const a = t.about;
 
 <section class="section section--sky">
   <div class="container">
-    <p class="kicker" data-reveal>{a.placesTitle}</p>
-    <p class="lead" data-reveal style="margin-bottom:40px; max-width:760px">{a.placesIntro}</p>
-    <div class="places">
-      {a.places.map((p, i) => (
-        <div class="place" data-reveal style={`--d:${i * 110}ms`}>
-          <Icon name="pin" size={28} draw />
-          <h3>{p.t}</h3>
-          <p>{p.p}</p>
+    <div class="ciner">
+      <div class="ciner__text">
+        <p class="kicker" data-reveal>{a.placesTitle}</p>
+        <h2 class="h2" data-reveal>{a.placesHeading[0]} <b>{a.placesHeading[1]}</b></h2>
+        <p class="lead" data-reveal style="--d:120ms">{a.placesLead}</p>
+        <div class="ciner__addr" data-reveal style="--d:200ms">
+          <Icon name="pin" size={26} />
+          <span>{a.placeName} · {site.street}<br />{site.postalCode} {site.city}, {site.province}</span>
         </div>
-      ))}
+        <div class="ciner__actions" data-reveal style="--d:280ms">
+          <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">{a.directions} <Icon name="arrow" size={20} class="arrow" /></a>
+          <a class="link-line" href={path('contact', lang)}>{t.nav.cta}</a>
+        </div>
+      </div>
+      <a class="ciner__map" href={site.mapsUrl} target="_blank" rel="noopener" aria-label={a.mapAria} data-reveal="right" style="--d:150ms">
+        <svg class="draw" viewBox="0 0 400 440" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M10 330 C 80 300 150 345 215 305 S 330 250 390 285" stroke="#dcebf2" stroke-width="8" stroke-linecap="round"></path>
+          <path pathLength="1" d="M120 40 C 160 110 130 170 200 220 S 255 300 270 400" stroke="#669db9" stroke-width="3" stroke-linecap="round"></path>
+          <circle pathLength="1" cx="120" cy="40" r="7" fill="#fff" stroke="#669db9" stroke-width="3"></circle>
+          <text x="138" y="46">Figueres</text>
+          <circle pathLength="1" cx="270" cy="400" r="7" fill="#fff" stroke="#669db9" stroke-width="3"></circle>
+          <text x="288" y="406">Girona</text>
+          <circle class="ciner__pulse" cx="200" cy="220" r="16" fill="#e07a5f"></circle>
+          <circle cx="200" cy="220" r="16" fill="#e07a5f"></circle>
+          <circle cx="200" cy="220" r="6" fill="#fff"></circle>
+          <text class="ciner__lbl" x="178" y="206" text-anchor="end">{a.placeName}</text>
+          <text x="178" y="232" text-anchor="end">{site.city}</text>
+        </svg>
+      </a>
+    </div>
+    <div class="also" data-reveal>
+      <p>{a.alsoTitle}</p>
+      <ul>
+        {a.places.map((p) => <li>{p.t} <span>· {p.p}</span></li>)}
+      </ul>
     </div>
   </div>
 </section>
