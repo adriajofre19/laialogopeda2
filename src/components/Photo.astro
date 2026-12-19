@@ -5,9 +5,9 @@ import pissarra from '../assets/laia-pissarra.jpg';
 import veu from '../assets/laia-veu.jpg';
 import globus from '../assets/laia-globus.jpg';
 import llengua from '../assets/laia-llengua.jpg';
-import retrat from '../assets/laia-retrat.jpg';
+import retratPortada from '../assets/laia-retrat-portada.jpg';
 
-const images = { hamaca, pissarra, veu, globus, llengua, retrat } as const;
+const images = { hamaca, pissarra, veu, globus, llengua, retratPortada } as const;
 export type PhotoKey = keyof typeof images;
 
 interface Props {
@@ -19,8 +19,9 @@ interface Props {
   eager?: boolean;
   class?: string;
   tname?: string;
+  quality?: number;
 }
-const { img, alt, widths = [480, 800, 1200], sizes = '(max-width: 800px) 100vw, 50vw', position = '50% 50%', eager = false, class: cls, tname } = Astro.props;
+const { img, alt, widths = [480, 800, 1200], sizes = '(max-width: 800px) 100vw, 50vw', position = '50% 50%', eager = false, class: cls, tname, quality } = Astro.props;
 const src = images[img as PhotoKey];
 ---
 <Picture
@@ -30,6 +31,7 @@ const src = images[img as PhotoKey];
   sizes={sizes}
   formats={import.meta.env.PUBLIC_PREVIEW ? ['webp'] : ['avif', 'webp']}
   fallbackFormat="jpg"
+  quality={quality}
   loading={eager ? 'eager' : 'lazy'}
   fetchpriority={eager ? 'high' : 'auto'}
   decoding="async"
