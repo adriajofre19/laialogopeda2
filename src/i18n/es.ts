@@ -248,10 +248,14 @@ export const es: Content = {
     {
       key: 'svc-orofacial',
       icon: 'face',
-      img: 'globus',
-      imgAlt: 'Laia inflando un globo frente a un espejo',
-      card: '',
-      gallery: [] as { img: string; alt: string }[],
+      img: 'boca',
+      imgAlt: 'Laia enseñando una maqueta de la boca con la lengua y los dientes',
+      card: 'llengua3',
+      gallery: [
+        { img: 'llengua2', alt: 'Laia mostrando la posición de la lengua en el paladar' },
+        { img: 'galeta', alt: 'Laia partiendo una galleta para trabajar la masticación' },
+        { img: 'galeta2', alt: 'Laia mostrando la posición de la lengua con un trozo de galleta' },
+      ],
       title: 'Disfunciones orofaciales',
       short: 'Respiración oral y deglución atípica: los músculos de la boca y la cara.',
       intro: [
