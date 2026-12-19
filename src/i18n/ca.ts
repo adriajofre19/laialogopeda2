@@ -280,20 +280,31 @@ export const ca = {
     items: [
       {
         icon: 'choir',
+        img: 'piano2',
+        alt: 'La Laia dirigint un exercici de cant des del teclat',
         t: 'Taller de salut vocal en cant coral',
         d: 'És un taller pràctic d’educació de la veu orientat a prendre consciència de bons hàbits fonatoris amb l’objectiu de prevenir trastorns de la veu en cantants amateurs.',
       },
       {
         icon: 'note',
+        img: 'mocador',
+        alt: 'La Laia jugant amb un mocador groc a la sala',
         t: 'Taller de salut vocal per a petits cantaires',
         d: 'És un taller pràctic pensat per fomentar hàbits de cura i higiene de la veu mitjançant el joc, per prevenir el sobreesforç i promoure una emissió vocal saludable.',
       },
       {
         icon: 'heart',
+        img: 'ampolla2',
+        alt: 'La Laia fent un exercici de veu amb una ampolla i un tub',
         t: 'Taller de salut vocal i envelliment',
         d: 'És un taller pràctic d’abordatge de la presbifonia per a la gent gran.',
       },
     ],
+    gallery: [
+      { img: 'piano', alt: 'La Laia tocant el teclat durant un taller' },
+      { img: 'mocador2', alt: 'La Laia fent un joc de moviment amb un mocador groc' },
+    ],
+    galleryTitle: 'Els tallers, per dins',
     cta: 'Demana informació dels tallers',
   },
   faqPage: {

@@ -282,20 +282,31 @@ export const es: Content = {
     items: [
       {
         icon: 'choir',
+        img: 'piano2',
+        alt: 'Laia dirigiendo un ejercicio de canto desde el teclado',
         t: 'Taller de salud vocal en canto coral',
         d: 'Es un taller práctico de educación de la voz orientado a tomar conciencia de buenos hábitos fonatorios con el objetivo de prevenir trastornos de la voz en cantantes amateurs.',
       },
       {
         icon: 'note',
+        img: 'mocador',
+        alt: 'Laia jugando con un pañuelo amarillo en la sala',
         t: 'Taller de salud vocal para pequeños cantores',
         d: 'Es un taller práctico pensado para fomentar hábitos de cuidado e higiene de la voz mediante el juego, para prevenir el sobreesfuerzo y promover una emisión vocal saludable.',
       },
       {
         icon: 'heart',
+        img: 'ampolla2',
+        alt: 'Laia haciendo un ejercicio de voz con una botella y un tubo',
         t: 'Taller de salud vocal y envejecimiento',
         d: 'Es un taller práctico de abordaje de la presbifonía para personas mayores.',
       },
     ],
+    gallery: [
+      { img: 'piano', alt: 'Laia tocando el teclado durante un taller' },
+      { img: 'mocador2', alt: 'Laia haciendo un juego de movimiento con un pañuelo amarillo' },
+    ],
+    galleryTitle: 'Los talleres, por dentro',
     cta: 'Pide información de los talleres',
   },
   faqPage: {
