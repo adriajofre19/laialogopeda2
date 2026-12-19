@@ -4,7 +4,7 @@ export const site = {
   owner: 'Laia Carbonell Renart',
   collegiate: '4962',
   /** Afegeix el NIF per mostrar-lo a l'avís legal (obligatori segons la LSSI). */
-  nif: '',
+  nif: '41565620C',
   phone: '+34603414002',
   phoneDisplay: '+34 603 41 40 02',
   email: 'laiacarbonell.logopeda@gmail.com',
