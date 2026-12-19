@@ -30,6 +30,7 @@ export const es: Content = {
     bookFirst: 'Pide la primera visita',
     seeServices: 'Ver servicios',
     back: 'Volver a servicios',
+    galleryTitle: 'En las sesiones',
     otherServices: 'Otros servicios',
     breadcrumbHome: 'Inicio',
   },
@@ -179,6 +180,12 @@ export const es: Content = {
       icon: 'book',
       img: 'pissarra',
       imgAlt: 'Laia escribiendo letras en una pizarra',
+      card: 'lletres',
+      gallery: [
+        { img: 'lletres', alt: 'Laia formando la palabra LOGOPEDIA con letras magnéticas de colores' },
+        { img: 'joc', alt: 'Juego de romper el hielo con piezas de letras para formar palabras' },
+        { img: 'uv', alt: 'Palabras escritas con tinta que brilla bajo luz ultravioleta' },
+      ],
       title: 'Alteraciones en la lectura y/o escritura',
       short: 'Dislexia, disortografía y disgrafía: consolidamos las bases de la lectoescritura.',
       intro: [
@@ -197,6 +204,8 @@ export const es: Content = {
       icon: 'speech',
       img: 'llengua',
       imgAlt: 'Laia mostrando la posición de la lengua con la boca abierta',
+      card: '',
+      gallery: [] as { img: string; alt: string }[],
       title: 'Alteraciones en el habla',
       short: 'Dislalia, retraso del habla y disfemia (tartamudez).',
       intro: ['Entendemos el habla como la expresión oral del lenguaje. Cuando hay alguna alteración en este ámbito, hablamos de:'],
@@ -216,6 +225,8 @@ export const es: Content = {
       icon: 'wave',
       img: 'veu',
       imgAlt: 'Laia haciendo un ejercicio de voz soplando por un tubo dentro de un vaso de agua',
+      card: '',
+      gallery: [] as { img: string; alt: string }[],
       title: 'Alteraciones en la voz',
       short: 'Nódulos, pólipos, fatiga vocal… para tener una voz cómoda y saludable.',
       intro: [
@@ -233,6 +244,8 @@ export const es: Content = {
       icon: 'face',
       img: 'globus',
       imgAlt: 'Laia inflando un globo frente a un espejo',
+      card: '',
+      gallery: [] as { img: string; alt: string }[],
       title: 'Disfunciones orofaciales',
       short: 'Respiración oral y deglución atípica: los músculos de la boca y la cara.',
       intro: [

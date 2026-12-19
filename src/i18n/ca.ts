@@ -28,6 +28,7 @@ export const ca = {
     bookFirst: 'Demana la primera visita',
     seeServices: 'Veure serveis',
     back: 'Tornar a serveis',
+    galleryTitle: 'A les sessions',
     otherServices: 'Altres serveis',
     breadcrumbHome: 'Inici',
   },
@@ -177,6 +178,12 @@ export const ca = {
       icon: 'book',
       img: 'pissarra',
       imgAlt: 'La Laia escrivint lletres en una pissarra',
+      card: 'lletres',
+      gallery: [
+        { img: 'lletres', alt: 'La Laia formant la paraula LOGOPEDIA amb lletres magnètiques de colors' },
+        { img: 'joc', alt: 'Joc de trencar el gel amb peces de lletres per formar paraules' },
+        { img: 'uv', alt: 'Paraules escrites amb tinta que brilla sota llum ultraviolada' },
+      ],
       title: 'Alteracions en la lectura i/o escriptura',
       short: 'Dislèxia, disortografia i disgrafia: consolidem les bases de la lectoescriptura.',
       intro: [
@@ -195,6 +202,8 @@ export const ca = {
       icon: 'speech',
       img: 'llengua',
       imgAlt: 'La Laia mostrant la posició de la llengua amb la boca oberta',
+      card: '',
+      gallery: [] as { img: string; alt: string }[],
       title: 'Alteracions en la parla',
       short: 'Dislàlia, retard de la parla i disfèmia (tartamudeig).',
       intro: ['Entenem la parla com l’expressió oral del llenguatge. Quan hi ha alguna alteració en aquest àmbit, parlem de:'],
@@ -214,6 +223,8 @@ export const ca = {
       icon: 'wave',
       img: 'veu',
       imgAlt: 'La Laia fent un exercici de veu bufant per un tub dins un got d’aigua',
+      card: '',
+      gallery: [] as { img: string; alt: string }[],
       title: 'Alteracions en la veu',
       short: 'Nòduls, pòlips, fatiga vocal… per tenir una veu còmoda i saludable.',
       intro: [
@@ -231,6 +242,8 @@ export const ca = {
       icon: 'face',
       img: 'globus',
       imgAlt: 'La Laia inflant un globus davant d’un mirall',
+      card: '',
+      gallery: [] as { img: string; alt: string }[],
       title: 'Disfuncions orofacials',
       short: 'Respiració oral i deglució atípica: els músculs de la boca i la cara.',
       intro: [
