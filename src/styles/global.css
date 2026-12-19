@@ -443,3 +443,8 @@ a:hover .photo img, .photo:hover img { transform: scale(1.05); }
 .also p { margin: 0; font-weight: 700; }
 .also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .also li span { color: #8a9aa3; }
+
+/* Photo column that stays in view beside long text: only when photo and text sit side by side. */
+@media (min-width: 900px) {
+  .sticky-media { position: sticky; top: 110px; }
+}
