@@ -10,8 +10,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getT(lang);
 const sp = t.servicesPage;
-const order = ['svc-veu', 'svc-orofacial', 'svc-parla', 'svc-lecto'];
-const services = order.map((k) => t.services.find((s) => s.key === k)!);
+const services = t.services;
 const pageImg: Record<string, string> = { 'svc-lecto': 'joc2' };
 ---
 <PageHead lang={lang} kicker={sp.kicker} title={sp.title} lead={sp.lead} crumbs={[{ label: t.nav.services }]} />
