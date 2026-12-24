@@ -101,7 +101,7 @@ export const es: Content = {
     title: ['Ámbitos de', 'intervención'],
   },
   steps: {
-    kicker: 'Cómo trabajamos',
+    kicker: 'Cómo trabajo',
     title: ['Un proceso', 'pensado para ti'],
     items: [
       { t: 'Primera visita', d: 'Nos conocemos y hacemos una exploración inicial.' },
@@ -258,7 +258,7 @@ export const es: Content = {
         { img: 'galeta2', alt: 'Laia mostrando la posición de la lengua con un trozo de galleta' },
       ],
       title: 'Disfunciones orofaciales',
-      short: 'Respiración oral y deglución atípica: los músculos de la boca y la cara.',
+      short: 'Respiración oral y deglución funcional: los músculos de la boca y la cara.',
       intro: [
         'La motricidad orofacial es un ámbito de la logopedia que trabaja por el correcto funcionamiento y el desarrollo de los músculos de la boca y la cara. Cuando aparece alguna alteración, hablamos de disfunciones orofaciales. Las más conocidas son la respiración oral y la deglución disfuncional.',
       ],

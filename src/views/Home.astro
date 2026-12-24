@@ -11,8 +11,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getT(lang);
 const trustIcons = ['sound', 'heart', 'flask'];
-const galleryCrop = ['4x5', undefined, undefined, '1x1'] as const;
-const galleryPos: Record<string, string> = { mocador2: '55% 40%', uv: '50% 45%' };
 const marquee = [...t.marquee, ...t.marquee];
 ---
 <section class="hero">
@@ -107,21 +105,6 @@ const marquee = [...t.marquee, ...t.marquee];
   </div>
 </section>
 
-<section class="section section--sky">
-  <div class="container">
-    <p class="kicker" data-reveal>{t.gallery.kicker}</p>
-    <Title parts={t.gallery.title} />
-    <div class="gallery" style="margin-top:48px">
-      {t.gallery.items.map((g, i) => (
-        <figure data-reveal="clip" style={`--d:${i * 120}ms`}>
-          <Photo img={g.img} crop={galleryCrop[i]} alt={g.alt} sizes={galleryCrop[i] ? "(max-width: 760px) 50vw, 480px" : "(max-width: 760px) 100vw, 680px"} position={galleryPos[g.img]} />
-          <figcaption>{g.cap}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </div>
-</section>
-
 <Workshops lang={lang} />
 
 <section class="section" style="border-top:1px solid var(--line)">
@@ -130,7 +113,7 @@ const marquee = [...t.marquee, ...t.marquee];
       <p class="kicker" data-reveal>{t.homeFaq.kicker}</p>
       <Title parts={t.homeFaq.title} />
       <div class="photo photo--arch" style="aspect-ratio:1; max-width:380px; margin-top:32px" data-reveal="clip">
-        <Photo img="blanc" crop="1x1" alt="" sizes="(max-width: 800px) 92vw, 380px" />
+        <Photo img="rosa2" crop="1x1" alt="" sizes="(max-width: 800px) 92vw, 380px" />
       </div>
     </div>
     <div style="flex:1.6 1 520px; min-width:0">

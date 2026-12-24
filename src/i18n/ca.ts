@@ -99,7 +99,7 @@ export const ca = {
     title: ['Àmbits', 'd’intervenció'],
   },
   steps: {
-    kicker: 'Com treballem',
+    kicker: 'Com treballo',
     title: ['Un procés', 'pensat per a tu'],
     items: [
       { t: 'Primera visita', d: 'Ens coneixem i fem una exploració inicial.' },
@@ -256,7 +256,7 @@ export const ca = {
         { img: 'galeta2', alt: 'La Laia mostrant la posició de la llengua amb un tros de galeta' },
       ],
       title: 'Disfuncions orofacials',
-      short: 'Respiració oral i deglució atípica: els músculs de la boca i la cara.',
+      short: 'Respiració oral i deglució funcional: els músculs de la boca i la cara.',
       intro: [
         'La motricitat orofacial és un àmbit de la logopèdia que treballa pel correcte funcionament i el desenvolupament dels músculs de la boca i la cara. Quan apareix alguna alteració, parlem de disfuncions orofacials. Les més conegudes són la respiració oral i la deglució disfuncional.',
       ],
