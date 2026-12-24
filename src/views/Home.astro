@@ -50,7 +50,7 @@ const marquee = [...t.marquee, ...t.marquee];
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    {marquee.map((w) => <span class="marquee__item">{w}<span class="marquee__dot"></span></span>)}
+    {marquee.map((w) => <span class="marquee__item">{t.marqueeBold.includes(w) ? <b style="font-weight:700">{w}</b> : w}<span class="marquee__dot"></span></span>)}
   </div>
 </div>
 

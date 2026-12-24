@@ -79,7 +79,8 @@ export const ca = {
     'Atenció individualitzada',
     'Pràctica basada en l’evidència',
   ],
-  marquee: ['Veu', 'Parla', 'Lectura', 'Escriptura', 'Respiració', 'Deglució', 'Motricitat orofacial', 'Aprendre jugant'],
+  marquee: ['Veu', 'Parla', 'Lectoescriptura', 'Respiració', 'Deglució', 'Motricitat orofacial'],
+  marqueeBold: ['Veu', 'Motricitat orofacial'],
   stats: [
     { n: 45, suffix: '’', label: 'minuts per sessió, individual' },
     { n: 4, suffix: '', label: 'àmbits d’intervenció' },
@@ -178,7 +179,7 @@ export const ca = {
       icon: 'book',
       img: 'pissarra',
       imgAlt: 'La Laia escrivint lletres en una pissarra',
-      card: 'lletres',
+      card: 'joc2',
       gallery: [
         { img: 'lletres', alt: 'La Laia formant la paraula LOGOPEDIA amb lletres magnètiques de colors' },
         { img: 'joc', alt: 'Joc de trencar el gel amb peces de lletres per formar paraules' },

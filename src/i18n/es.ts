@@ -81,7 +81,8 @@ export const es: Content = {
     'Atención individualizada',
     'Práctica basada en la evidencia',
   ],
-  marquee: ['Voz', 'Habla', 'Lectura', 'Escritura', 'Respiración', 'Deglución', 'Motricidad orofacial', 'Aprender jugando'],
+  marquee: ['Voz', 'Habla', 'Lectoescritura', 'Respiración', 'Deglución', 'Motricidad orofacial'],
+  marqueeBold: ['Voz', 'Motricidad orofacial'],
   stats: [
     { n: 45, suffix: '’', label: 'minutos por sesión, individual' },
     { n: 4, suffix: '', label: 'ámbitos de intervención' },
@@ -180,7 +181,7 @@ export const es: Content = {
       icon: 'book',
       img: 'pissarra',
       imgAlt: 'Laia escribiendo letras en una pizarra',
-      card: 'lletres',
+      card: 'joc2',
       gallery: [
         { img: 'lletres', alt: 'Laia formando la palabra LOGOPEDIA con letras magnéticas de colores' },
         { img: 'joc', alt: 'Juego de romper el hielo con piezas de letras para formar palabras' },
