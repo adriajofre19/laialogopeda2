@@ -74,7 +74,7 @@ export const es: Content = {
     ],
     subtitle:
       'Logopedia personalizada, rigurosa y cercana, sustentada en la formación continua y la evidencia científica.',
-    photoAlt: 'Laia Carbonell, logopeda, sonriendo con los brazos cruzados',
+    photoAlt: 'Laia Carbonell, logopeda, sonriendo en un columpio de colores en su sala del Espacio CINER',
   },
   trust: [
     'Especialista en Voz y Motricidad Orofacial',
@@ -93,7 +93,7 @@ export const es: Content = {
     title: ['Me llamo', 'Laia Carbonell Renart'],
     text: 'Soy logopeda colegiada y me gradué en la Universitat Autònoma de Barcelona con el premio extraordinario de la titulación. Me he especializado en voz y en motricidad orofacial, los ámbitos que más me apasionan, y me mantengo en constante formación.',
     cta: 'Conóceme',
-    photoAlt: 'Laia sonriendo en un columpio de colores en su sala del Espacio CINER',
+    photoAlt: 'Laia Carbonell, logopeda, sonriendo con un jersey blanco',
   },
   homeServices: {
     kicker: 'Servicios',
