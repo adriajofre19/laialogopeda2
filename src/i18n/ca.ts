@@ -227,7 +227,7 @@ export const ca = {
       icon: 'wave',
       img: 'ampolla',
       imgAlt: 'La Laia fent un exercici de veu bufant per un tub dins una ampolla d’aigua',
-      card: 'laringe',
+      card: 'ampolla',
       gallery: [
         { img: 'laringe', alt: 'Palpació de la laringe per notar la vibració de la veu' },
         { img: 'laringe2', alt: 'Localització de la laringe amb el dit durant un exercici de veu' },

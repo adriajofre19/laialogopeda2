@@ -229,7 +229,7 @@ export const es: Content = {
       icon: 'wave',
       img: 'ampolla',
       imgAlt: 'Laia haciendo un ejercicio de voz soplando por un tubo dentro de una botella de agua',
-      card: 'laringe',
+      card: 'ampolla',
       gallery: [
         { img: 'laringe', alt: 'Palpación de la laringe para notar la vibración de la voz' },
         { img: 'laringe2', alt: 'Localización de la laringe con el dedo durante un ejercicio de voz' },
