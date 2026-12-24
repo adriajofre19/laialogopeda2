@@ -135,7 +135,7 @@ export const ca = {
     eduTitle: 'Formació',
     edu: [
       { y: 'Grau', t: 'Logopèdia', p: 'Universitat Autònoma de Barcelona · Premi extraordinari' },
-      { y: 'Diploma', t: 'Especialització en trastorns de la veu', p: 'Blanquerna, Universitat Ramon Llull' },
+      { y: 'Postgrau', t: 'Especialització en trastorns de la veu', p: 'Blanquerna, Universitat Ramon Llull' },
       { y: 'Màster', t: 'Motricitat orofacial', p: 'UManresa' },
     ],
     trainingTitle: 'Formació contínua',

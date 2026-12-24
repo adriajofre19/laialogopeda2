@@ -10,16 +10,19 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getT(lang);
 const sp = t.servicesPage;
+const order = ['svc-veu', 'svc-orofacial', 'svc-parla', 'svc-lecto'];
+const services = order.map((k) => t.services.find((s) => s.key === k)!);
+const pageImg: Record<string, string> = { 'svc-lecto': 'joc2' };
 ---
 <PageHead lang={lang} kicker={sp.kicker} title={sp.title} lead={sp.lead} crumbs={[{ label: t.nav.services }]} />
 
 <section class="section">
   <div class="container" style="display:flex; flex-direction:column; gap:clamp(72px, 10vw, 120px)">
-    {t.services.map((s, i) => (
+    {services.map((s, i) => (
       <article class="split" style={i % 2 ? 'flex-direction:row-reverse' : ''}>
         <a class="split__media" href={path(s.key as RouteKey, lang)} tabindex="-1" aria-hidden="true">
           <div class={`photo ${i % 2 ? 'photo--leaf' : 'photo--arch'}`} style="aspect-ratio:4/5; max-width:460px; margin-inline:auto" data-reveal="clip">
-            <Photo img={s.img} crop="4x5" alt="" sizes="(max-width: 800px) 92vw, 460px" tname={`svc-${s.img}`} />
+            <Photo img={pageImg[s.key] ?? s.img} crop="4x5" alt="" sizes="(max-width: 800px) 92vw, 460px" tname={pageImg[s.key] ? undefined : `svc-${s.img}`} />
           </div>
         </a>
         <div class="split__text">
